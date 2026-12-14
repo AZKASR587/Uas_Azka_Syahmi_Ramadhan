@@ -203,8 +203,8 @@
         }
 
         .produk-thumb {
-            width: 56px;
-            height: 56px;
+            width: 64px;
+            height: 64px;
             object-fit: cover;
             border-radius: 0.4rem;
             border: 1px solid var(--border-soft);
@@ -375,16 +375,34 @@
                         <tbody>
                             @foreach($produks as $index => $item)
                                 @php
-                                    $gambarRel = $item->gambar
-                                        ? (str_starts_with($item->gambar, 'images/') ? $item->gambar : 'images/' . $item->gambar)
-                                        : null;
+                                    $rawGambar = $item->gambar ? ltrim($item->gambar, '/') : null;
+                                    $gambarSrc = null;
+
+                                    if ($rawGambar) {
+                                        if (str_starts_with($rawGambar, 'http://') || str_starts_with($rawGambar, 'https://')) {
+                                            $gambarSrc = $rawGambar;
+                                        } elseif (str_starts_with($rawGambar, 'storage/')) {
+                                            $gambarSrc = asset($rawGambar);
+                                        } elseif (file_exists(public_path($rawGambar))) {
+                                            $gambarSrc = asset($rawGambar);
+                                        } elseif (file_exists(public_path('images/' . $rawGambar))) {
+                                            $gambarSrc = asset('images/' . $rawGambar);
+                                        } else {
+                                            $gambarSrc = asset('storage/' . $rawGambar);
+                                        }
+                                    }
                                 @endphp
                                 <tr>
                                     <td>{{ $index + 1 }}</td>
                                     <td><span class="fw-semibold text-dark">{{ $item->id_produk }}</span></td>
                                     <td class="text-center">
-                                        @if($gambarRel && file_exists(public_path($gambarRel)))
-                                            <img src="{{ asset($gambarRel) }}" alt="{{ $item->nama_produk }}" class="produk-thumb">
+                                        @if($gambarSrc)
+                                            <img
+                                                src="{{ $gambarSrc }}"
+                                                alt="{{ $item->nama_produk }}"
+                                                class="produk-thumb"
+                                                onerror="this.onerror=null; this.replaceWith(Object.assign(document.createElement('span'), {className:'text-muted small', textContent:'No Image'}));"
+                                            >
                                         @else
                                             <span class="text-muted small">No Image</span>
                                         @endif
@@ -401,8 +419,8 @@
                                     </td>
                                     <td>
                                         <div class="d-flex gap-1">
-                                            <a href="{{ route('produk.edit', $item->id) }}" class="btn btn-outline-success btn-sm px-2 py-1">Edit</a>
-                                            <form action="{{ route('produk.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
+                                            <a href="{{ route('produk.edit', $item->id_produk) }}" class="btn btn-outline-success btn-sm px-2 py-1">Edit</a>
+                                            <form action="{{ route('produk.destroy', $item->id_produk) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-outline-danger btn-sm px-2 py-1">Delete</button>
