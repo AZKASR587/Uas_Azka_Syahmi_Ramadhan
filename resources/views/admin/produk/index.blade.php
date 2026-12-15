@@ -279,7 +279,7 @@
                             <a class="nav-link" href="{{ route('home') }}" target="_blank">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" href="{{ route('produk.index') }}">Data Produk</a>
+                            <a class="nav-link active" href="{{ route('admin.produk.index') }}">Data Produk</a>
                         </li>
                     </ul>
                 </div>
@@ -332,7 +332,7 @@
                 <h6 class="text-uppercase fw-bold text-dark mb-0" style="letter-spacing: 0.04em;">Dashboard</h6>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-0 small">
-                        <li class="breadcrumb-item"><a href="{{ route('produk.index') }}" class="text-decoration-none text-muted">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('admin.produk.index') }}" class="text-decoration-none text-muted">Home</a></li>
                         <li class="breadcrumb-item active text-muted" aria-current="page">Data Produk</li>
                     </ol>
                 </nav>
@@ -349,10 +349,10 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                     <h5 class="fw-bold text-dark mb-0">Data Produk</h5>
                     <div class="d-flex gap-2">
-                        <a href="{{ route('produk.pdf') }}" class="btn btn-pdf-soft btn-sm px-3">
+                        <a href="{{ route('admin.produk.pdf') }}" class="btn btn-pdf-soft btn-sm px-3">
                             Export PDF
                         </a>
-                        <a href="{{ route('produk.create') }}" class="btn btn-skote-primary btn-sm px-3">
+                        <a href="{{ route('admin.produk.create') }}" class="btn btn-skote-primary btn-sm px-3">
                             + Add Data
                         </a>
                     </div>
@@ -419,8 +419,8 @@
                                     </td>
                                     <td>
                                         <div class="d-flex gap-1">
-                                            <a href="{{ route('produk.edit', $item->id_produk) }}" class="btn btn-outline-success btn-sm px-2 py-1">Edit</a>
-                                            <form action="{{ route('produk.destroy', $item->id_produk) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
+                                            <a href="{{ route('admin.produk.edit', $item->id_produk) }}" class="btn btn-outline-success btn-sm px-2 py-1">Edit</a>
+                                            <form action="{{ route('admin.produk.destroy', $item->id_produk) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-outline-danger btn-sm px-2 py-1">Delete</button>
