@@ -171,7 +171,7 @@
                             <a class="nav-link" href="{{ route('home') }}" target="_blank">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" href="{{ route('produk.index') }}">Data Produk</a>
+                            <a class="nav-link active" href="{{ route('admin.produk.index') }}">Data Produk</a>
                         </li>
                     </ul>
                 </div>
@@ -217,7 +217,7 @@
                 <h6 class="text-uppercase fw-bold text-dark mb-0" style="letter-spacing: 0.04em;">Edit Produk</h6>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-0 small">
-                        <li class="breadcrumb-item"><a href="{{ route('produk.index') }}" class="text-decoration-none text-muted">Data Produk</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('admin.produk.index') }}" class="text-decoration-none text-muted">Data Produk</a></li>
                         <li class="breadcrumb-item active text-muted" aria-current="page">Edit</li>
                     </ol>
                 </nav>
@@ -236,7 +236,7 @@
             <div class="skote-card p-4">
                 <h5 class="fw-semibold text-dark mb-4">Form Edit Produk ({{ $produk->id_produk }})</h5>
 
-                <form action="{{ route('produk.update', $produk->id_produk) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.produk.update', $produk->id_produk) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
@@ -300,7 +300,7 @@
 
                     <div class="mt-4 d-flex gap-2">
                         <button type="submit" class="btn btn-skote-primary btn-sm px-4">Update</button>
-                        <a href="{{ route('produk.index') }}" class="btn btn-secondary btn-sm px-3">Kembali</a>
+                        <a href="{{ route('admin.produk.index') }}" class="btn btn-secondary btn-sm px-3">Kembali</a>
                     </div>
                 </form>
             </div>
