@@ -241,7 +241,7 @@
                 <a href="#tentang" class="nav-link-clean active">Tentang</a>
                 <a href="#kontak" class="nav-link-clean">Kontak</a>
                 @auth
-                    <a href="{{ route('produk.index') }}" class="btn btn-sm btn-detail-indigo">Dashboard Admin</a>
+                    <a href="{{ route('admin.produk.index') }}" class="btn btn-sm btn-detail-indigo">Dashboard Admin</a>
                 @else
                     <a href="{{ route('login') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">Login Admin</a>
                 @endauth
