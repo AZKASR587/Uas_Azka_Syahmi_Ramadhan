@@ -20,6 +20,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     // Route statis diletakkan sebelum resource agar tidak bentrok dengan parameter {produk}
     Route::get('/produk/pdf', [ProdukController::class, 'exportPdf'])->name('produk.pdf');
 
-    // Resource produk dengan parameter 'produk' (bisa di-binding ke primary key atau kolom custom di Model Produk)
+    // Resource produk dengan parameter 'produk'
     Route::resource('produk', ProdukController::class);
 });
