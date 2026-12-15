@@ -236,7 +236,7 @@
             <div class="skote-card p-4">
                 <h5 class="fw-semibold text-dark mb-4">Form Edit Produk ({{ $produk->id_produk }})</h5>
 
-                <form action="{{ route('produk.update', $produk->id) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('produk.update', $produk->id_produk) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
@@ -292,7 +292,7 @@
                             @if ($produk->gambar)
                                 <div class="mt-2">
                                     <span class="d-block small text-muted mb-1">Gambar saat ini:</span>
-                                    <img src="{{ asset('storage/' . $produk->gambar) }}" alt="{{ $produk->nama_produk }}" width="80" height="80" class="rounded object-fit-cover border">
+                                    <img src="{{ asset($produk->gambar) }}" alt="{{ $produk->nama_produk }}" width="80" height="80" class="rounded object-fit-cover border">
                                 </div>
                             @endif
                         </div>
